@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173b5e">
+<meta name="description" content="Direktori biografi dan profil siswa kelas XI-F SMA Diponegoro Tumpang.">
+<title>Profil Siswa XI-F | SMA Diponegoro Tumpang</title>
+<style>
+:root{--navy:#173b5e;--blue:#2d628b;--teal:#2c9b82;--bg:#f2f7fb;--ink:#1e2934;--muted:#657483;--line:#e3eaf0;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.5}
+header{background:linear-gradient(130deg,#173b5e,#2e668d);color:white;padding:28px 18px 32px}
+.wrap{width:min(1050px,100% - 32px);margin:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-size:14px;opacity:.88;letter-spacing:.08em;text-transform:uppercase}
+h1{font-size:clamp(27px,5vw,42px);line-height:1.15;margin:12px 0 8px}
+.subtitle{margin:0;color:#e0ebf4}
+.count{display:inline-flex;align-items:center;gap:7px;background:#ffffff20;border:1px solid #ffffff40;border-radius:999px;padding:8px 13px;font-size:13px}
+main{padding:26px 0 48px}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.search{flex:1;min-width:220px;border:1px solid var(--line);border-radius:12px;padding:13px 15px;font:inherit;background:white}
+select{border:1px solid var(--line);border-radius:12px;padding:12px;background:white;font:inherit;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:14px}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:17px;display:flex;gap:13px;align-items:center;box-shadow:0 4px 14px #173b5e0a;cursor:pointer;transition:.18s}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 22px #173b5e16;border-color:#b8cad9}
+.avatar{width:52px;height:52px;flex:0 0 52px;border-radius:15px;background:#e5eff7;color:var(--navy);display:grid;place-items:center;font-weight:800;font-size:19px;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.card h2{font-size:15px;line-height:1.3;margin:0 0 5px}
+.meta{font-size:12px;color:var(--muted)}
+.arrow{margin-left:auto;color:#6c879d;font-size:23px}
+.note{background:#eaf2f8;border:1px solid #d7e5ef;border-radius:12px;padding:12px 14px;color:#3b566d;font-size:13px;margin-top:20px}
+.empty{grid-column:1/-1;background:white;border:1px dashed #cbd7e0;border-radius:14px;padding:28px;text-align:center;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+.modal{position:fixed;inset:0;background:#10223599;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}
+.modal.show{display:flex}
+.dialog{width:min(620px,100%);max-height:92vh;overflow:auto;background:white;border-radius:20px;padding:22px;box-shadow:0 20px 60px #08182755}
+.dialog-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.dialog h2{margin:0;font-size:23px}
+.close{border:0;background:#eef3f7;border-radius:50%;width:38px;height:38px;font-size:22px;cursor:pointer}
+.profile-top{display:flex;align-items:center;gap:15px;margin:20px 0}
+.big-avatar{width:82px;height:82px;border-radius:22px;background:#e5eff7;color:var(--navy);display:grid;place-items:center;font-size:27px;font-weight:800;overflow:hidden}
+.big-avatar img{width:100%;height:100%;object-fit:cover}
+.profile-name{font-size:20px;font-weight:750}
+.profile-meta{color:var(--muted);font-size:13px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{margin:12px 0}
+.field.full{grid-column:1/-1}
+label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+input,textarea{width:100%;border:1px solid #d5dfe7;border-radius:10px;padding:11px 12px;font:inherit}
+textarea{min-height:85px;resize:vertical}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+.btn{border:0;border-radius:10px;padding:11px 16px;font:inherit;font-weight:700;cursor:pointer}
+.primary{background:var(--navy);color:white}.secondary{background:#edf2f6;color:#34495b}
+.smallprint{font-size:12px;color:var(--muted);margin-top:12px}
+@media(max-width:560px){.wrap{width:min(100% - 24px,1050px)}header{padding-top:22px}.top{align-items:flex-start}.count{font-size:11px}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="top"><div class="brand">SMA Diponegoro Tumpang</div><div class="count">● Direktori kelas XI-F</div></div>
+  <h1>Biografi & Profil Siswa</h1>
+  <p class="subtitle">Kenali teman-teman sekelas XI-F dalam satu tempat.</p>
+ </div>
+</header>
+<main class="wrap">
+ <div class="toolbar">
+  <input class="search" id="search" type="search" placeholder="Cari nama atau NIS siswa..." aria-label="Cari siswa">
+  <select id="sort" aria-label="Urutkan siswa"><option value="no">Urut nomor absen</option><option value="az">Nama A–Z</option></select>
+ </div>
+ <section class="grid" id="studentGrid" aria-live="polite"></section>
+ <div class="note"><strong>Informasi:</strong> Daftar nama dan NIS ditampilkan sesuai daftar kelas yang diberikan. Profil siswa lainnya dapat dilengkapi melalui tombol “Lengkapi profil”.</div>
+</main>
+<footer>Website Biografi dan Profil Siswa · Kelas XI-F</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="dialog">
+  <div class="dialog-head"><h2 id="modalTitle">Profil siswa</h2><button class="close" id="close" aria-label="Tutup">×</button></div>
+  <div class="profile-top">
+   <div class="big-avatar" id="bigAvatar">XI</div>
+   <div><div class="profile-name" id="profileName"></div><div class="profile-meta" id="profileMeta"></div></div>
+  </div>
+  <form id="profileForm">
+   <div class="fields">
+    <div class="field"><label for="hobby">Hobi</label><input id="hobby" placeholder="Contoh: membaca, olahraga"></div>
+    <div class="field"><label for="dream">Cita-cita</label><input id="dream" placeholder="Cita-cita"></div>
+    <div class="field full"><label for="photo">Foto profil (opsional)</label><input id="photo" type="file" accept="image/*"></div>
+    <div class="field full"><label for="bio">Deskripsi diri</label><textarea id="bio" placeholder="Ceritakan sedikit tentang diri kamu..."></textarea></div>
+   </div>
+   <div class="actions"><button class="btn primary" type="submit">Simpan di perangkat ini</button><button class="btn secondary" type="button" id="cancel">Tutup</button></div>
+   <p class="smallprint">Catatan: penyimpanan ini hanya tersimpan di browser/perangkat yang digunakan, belum tersinkron ke semua pengunjung. Untuk perubahan bersama diperlukan database dan sistem admin.</p>
+  </form>
+ </div>
+</div>
+<script>
+const students = [
+  {
+    "no": 1,
+    "nis": "25.7739",
+    "name": "Ajeng Kusniawati",
+    "className": "XI-F"
+  },
+  {
+    "no": 2,
+    "nis": "25.7746",
+    "name": "Alysia Dwi Nova",
+    "className": "XI-F"
+  },
+  {
+    "no": 3,
+    "nis": "25.7748",
+    "name": "Andi Putra Pratama",
+    "className": "XI-F"
+  },
+  {
+    "no": 4,
+    "nis": "25.7777",
+    "name": "Dania Najwa Labibah",
+    "className": "XI-F"
+  },
+  {
+    "no": 5,
+    "nis": "25.7980",
+    "name": "Elvin Azhizakia",
+    "className": "XI-F"
+  },
+  {
+    "no": 6,
+    "nis": "25.7796",
+    "name": "Erdian Ramdhan Satrio Wibowo",
+    "className": "XI-F"
+  },
+  {
+    "no": 7,
+    "nis": "25.7802",
+    "name": "Febry Hermawan",
+    "className": "XI-F"
+  },
+  {
+    "no": 8,
+    "nis": "25.7803",
+    "name": "Feby Alisa Maulina",
+    "className": "XI-F"
+  },
+  {
+    "no": 9,
+    "nis": "25.7814",
+    "name": "Gledys Safira Putri Maharani",
+    "className": "XI-F"
+  },
+  {
+    "no": 10,
+    "nis": "25.7990",
+    "name": "Haniyah Shiba Azzahra",
+    "className": "XI-F"
+  },
+  {
+    "no": 11,
+    "nis": "25.7817",
+    "name": "Hesti Anjarwati",
+    "className": "XI-F"
+  },
+  {
+    "no": 12,
+    "nis": "25.7822",
+    "name": "Isniati",
+    "className": "XI-F"
+  },
+  {
+    "no": 13,
+    "nis": "25.7828",
+    "name": "Keisha callysta Azzahra",
+    "className": "XI-F"
+  },
+  {
+    "no": 14,
+    "nis": "25.7831",
+    "name": "Khilma Auliya Putri",
+    "className": "XI-F"
+  },
+  {
+    "no": 15,
+    "nis": "25.7848",
+    "name": "M. Akbar Maulana Hafidz",
+    "className": "XI-F"
+  },
+  {
+    "no": 16,
+    "nis": "25.7855",
+    "name": "Marcello Agustinus Widianto",
+    "className": "XI-F"
+  },
+  {
+    "no": 17,
+    "nis": "25.7865",
+    "name": "Mohammad Johar Arifin",
+    "className": "XI-F"
+  },
+  {
+    "no": 18,
+    "nis": "26.7995",
+    "name": "Muchamad Abdul Faiz",
+    "className": "XI-F"
+  },
+  {
+    "no": 19,
+    "nis": "25.7869",
+    "name": "Muhamad Devin Andriano",
+    "className": "XI-F"
+  },
+  {
+    "no": 20,
+    "nis": "25.7875",
+    "name": "Muhammad Anang Eka Raharja",
+    "className": "XI-F"
+  },
+  {
+    "no": 21,
+    "nis": "25.7880",
+    "name": "Muhammad Riski Saputra",
+    "className": "XI-F"
+  },
+  {
+    "no": 22,
+    "nis": "25.7988",
+    "name": "Muhammad Tristan Huga",
+    "className": "XI-F"
+  },
+  {
+    "no": 23,
+    "nis": "25.7889",
+    "name": "Nashua Putri Sumarno",
+    "className": "XI-F"
+  },
+  {
+    "no": 24,
+    "nis": "25.7898",
+    "name": "Olifia Okta Fiona",
+    "className": "XI-F"
+  },
+  {
+    "no": 25,
+    "nis": "25.7904",
+    "name": "Rafa Aldi Saputra",
+    "className": "XI-F"
+  },
+  {
+    "no": 26,
+    "nis": "25.7907",
+    "name": "Raja Galih Sakti Permadi",
+    "className": "XI-F"
+  },
+  {
+    "no": 27,
+    "nis": "25.7905",
+    "name": "Rama Abdillah",
+    "className": "XI-F"
+  },
+  {
+    "no": 28,
+    "nis": "25.7911",
+    "name": "Regita Kasih Widyanata",
+    "className": "XI-F"
+  },
+  {
+    "no": 29,
+    "nis": "25.7920",
+    "name": "Rohisa Aunika",
+    "className": "XI-F"
+  },
+  {
+    "no": 30,
+    "nis": "25.7926",
+    "name": "Sania Septia Fitri",
+    "className": "XI-F"
+  },
+  {
+    "no": 31,
+    "nis": "25.7930",
+    "name": "Sena Muhibbuddin Assalafi",
+    "className": "XI-F"
+  },
+  {
+    "no": 32,
+    "nis": "25.7932",
+    "name": "Senja Indah Parawansa",
+    "className": "XI-F"
+  },
+  {
+    "no": 33,
+    "nis": "25.7948",
+    "name": "Uswatun khasanah",
+    "className": "XI-F"
+  },
+  {
+    "no": 34,
+    "nis": "25.7949",
+    "name": "Vega Senapratama",
+    "className": "XI-F"
+  },
+  {
+    "no": 35,
+    "nis": "25.7958",
+    "name": "Zahra Dwi Nur Islami",
+    "className": "XI-F"
+  },
+  {
+    "no": 36,
+    "nis": "25.7961",
+    "name": "Zaskiya Rahma Wati",
+    "className": "XI-F"
+  }
+];
+const grid=document.getElementById('studentGrid'), search=document.getElementById('search'), sort=document.getElementById('sort');
+const modal=document.getElementById('modal');
+let active=null, photoData='';
+function initials(name){return name.split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase()}
+function getProfile(no){try{return JSON.parse(localStorage.getItem('profile-xif-'+no)||'{}')}catch{return {}}}
+function render(){
+ let list=[...students], q=search.value.toLowerCase().trim();
+ if(sort.value==='az') list.sort((a,b)=>a.name.localeCompare(b.name,'id'));
+ else list.sort((a,b)=>a.no-b.no);
+ list=list.filter(s=>s.name.toLowerCase().includes(q)||s.nis.includes(q));
+ grid.innerHTML='';
+ if(!list.length){grid.innerHTML='<div class="empty">Tidak ada siswa yang cocok dengan pencarian.</div>';return}
+ list.forEach(s=>{
+  const p=getProfile(s.no), card=document.createElement('article'); card.className='card'; card.tabIndex=0; card.setAttribute('role','button'); card.setAttribute('aria-label','Buka profil '+s.name);
+  const avatar=p.photo?`<img src="${p.photo}" alt="">`:initials(s.name);
+  card.innerHTML=`<div class="avatar">${avatar}</div><div><h2>${escapeHtml(s.name)}</h2><div class="meta">NIS ${s.nis} · XI-F</div></div><div class="arrow">›</div>`;
+  card.addEventListener('click',()=>openProfile(s)); card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openProfile(s)}});
+  grid.appendChild(card);
+ });
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function openProfile(s){
+ active=s; const p=getProfile(s.no); photoData=p.photo||'';
+ document.getElementById('modalTitle').textContent='Profil siswa';
+ document.getElementById('profileName').textContent=s.name;
+ document.getElementById('profileMeta').textContent=`NIS ${s.nis} · Kelas XI-F · Nomor ${s.no}`;
+ document.getElementById('hobby').value=p.hobby||'';
+ document.getElementById('dream').value=p.dream||'';
+ document.getElementById('bio').value=p.bio||'';
+ document.getElementById('photo').value='';
+ setAvatar(photoData,s.name); modal.classList.add('show');
+}
+function setAvatar(src,name){const el=document.getElementById('bigAvatar');el.innerHTML=src?`<img src="${src}" alt="Foto ${escapeHtml(name)}">`:initials(name)}
+function closeModal(){modal.classList.remove('show');active=null}
+document.getElementById('profileForm').addEventListener('submit',e=>{
+ e.preventDefault();if(!active)return;
+ const f=document.getElementById('photo').files[0];
+ const save=photo=>{localStorage.setItem('profile-xif-'+active.no,JSON.stringify({hobby:document.getElementById('hobby').value,dream:document.getElementById('dream').value,bio:document.getElementById('bio').value,photo}));closeModal();render()};
+ if(f){if(f.size>2*1024*1024){alert('Foto maksimal 2 MB.');return}const reader=new FileReader();reader.onload=()=>save(reader.result);reader.readAsDataURL(f)}
+ else save(photoData);
+});
+document.getElementById('close').onclick=closeModal;document.getElementById('cancel').onclick=closeModal;
+modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+search.addEventListener('input',render);sort.addEventListener('change',render);
+render();
+</script>
+</body></html>
